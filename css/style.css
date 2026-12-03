@@ -807,3 +807,14 @@ body:has(.ov.open) .xnet-badge{display:none !important;}
 @media (min-width:900px){
   .rec-bubble, .transcript-wrap{width:380px;}
 }
+
+/* ===== עמודת פרסומת בצד שמאל - רק במסך רחב מספיק, כדי שהשיחה לא תצטופף ===== */
+#adRail{display:none;}
+@media (min-width:1100px){
+  #app{max-width:1640px;}
+  #adRail{
+    display:block;width:240px;flex-shrink:0;overflow-y:auto;
+    padding:16px;background:var(--surface);border-inline-start:1px solid var(--border);
+  }
+  #adRail .ec-ad img{border-radius:12px;}
+}
