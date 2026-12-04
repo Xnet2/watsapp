@@ -152,7 +152,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <div class="sub" id="settingsIntro">כדי להתחיל צריך רק את מספר המערכת והסיסמה של ימות המשיח.</div>
+    <div class="sub" id="settingsIntro">כדי להתחיל צריך מפתח גישה מימות המשיח. עם מספר מערכת וסיסמה זה כבר לא עובד.</div>
     <button type="button" class="help-link" id="openGuidesFromSettings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       איך ממלאים כל שדה? הדרכות
@@ -170,8 +170,9 @@
     <label for="labelInput">שם תצוגה למערכת (אופציונלי)</label>
     <input type="text" id="labelInput" placeholder="לדוגמה: הבית, העסק" dir="auto">
 
-    <label for="tokenInput">מספר מערכת וסיסמה (בפורמט מספר:סיסמה)</label>
-    <input type="text" id="tokenInput" placeholder="0771234567:1234" dir="ltr" autocomplete="off">
+    <label for="tokenInput">מפתח גישה מימות המשיח</label>
+    <input type="text" id="tokenInput" placeholder="מדביקים כאן את המפתח שהעתקתם" dir="ltr" autocomplete="off" spellcheck="false">
+    <button type="button" class="linklike field-help" id="showApiHelpBtn">איך מוציאים מפתח גישה?</button>
 
     <label for="extInput">מספר שלוחה</label>
     <input type="text" id="extInput" placeholder="1" dir="ltr" value="1">
@@ -264,7 +265,22 @@
       <div class="guides-content">
         <div class="guide-panel active" id="guidePanelConnect">
           <h3>חיבור לימות המשיח <span class="guide-req">חובה</span></h3>
-          <p class="wizard-text">כדי שהאתר יוכל לדבר עם ימות המשיח צריך "טוקן": מספר המערכת שלכם, ואחריו נקודתיים וסיסמה, למשל <bdi dir="ltr">0771234567:1234</bdi>. מספר המערכת הוא מספר הטלפון שדרכו נכנסים לניהול ימות המשיח, והסיסמה היא סיסמת הניהול שלכם (או סיסמה ייעודית שהגדרתם). את זה מזינים בשדה "מספר מערכת וסיסמה".</p>
+          <p class="wizard-text">ההתחברות היא עם מפתח גישה (API) מימות המשיח. עם מספר מערכת וסיסמה זה כבר לא עובד. ככה מוציאים את המפתח:</p>
+          <ol class="wizard-steplist">
+            <li>נכנסים לממשק הישן של ימות המשיח ומתחברים.</li>
+            <li>נכנסים ל"אבטחה - מפתחות גישה" (הדף מעביר אוטומטית לדף אחר, זה תקין).</li>
+            <li>לוחצים "יצירת מפתח חדש", ואז "שמור".</li>
+            <li>לוחצים "העתק מפתח", ומדביקים אותו בהגדרות של האתר בתיבה "מפתח גישה מימות המשיח".</li>
+          </ol>
+          <a class="wizard-link" href="https://www.call2all.co.il/ym/login.php" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            כניסה לממשק הישן
+          </a>
+          <br>
+          <a class="wizard-link" href="https://www.call2all.co.il/ym/index.php?view=auth_token_management" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            אבטחה - מפתחות גישה
+          </a>
           <p class="wizard-text">מספר השלוחה (שדה "מספר שלוחה") הוא השלוחה שממנה יישלפו ההקלטות (הנתיב <bdi dir="ltr">ivr2:/&lt;שלוחה&gt;/</bdi>) - ניתן לבדוק אותו בממשק הניהול תחת "ניהול תפריטים".</p>
           <a class="wizard-link" href="https://www.call2all.co.il" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -394,6 +410,23 @@
   </div>
 </div>
 
+
+<!-- הודעה קטנה שנפתחת פעם אחת בכניסה הראשונה: ההתחברות היא רק עם מפתח גישה -->
+<div id="apiNoticeOverlay" class="ov dialog-ov">
+  <div class="ov-box dialog-box api-notice" role="dialog" aria-modal="true" aria-labelledby="apiNoticeTitle">
+    <h2 id="apiNoticeTitle">מתחברים עם מפתח גישה</h2>
+    <p class="dialog-msg">ההתחברות לימות המשיח היא רק עם מפתח גישה (API). עם מספר מערכת וסיסמה זה כבר לא עובד. ככה מוציאים את המפתח:</p>
+    <ol class="api-steps">
+      <li>נכנסים <a href="https://www.call2all.co.il/ym/login.php" target="_blank" rel="noopener">לממשק הישן של ימות המשיח</a> ומתחברים.</li>
+      <li>נכנסים ל<a href="https://www.call2all.co.il/ym/index.php?view=auth_token_management" target="_blank" rel="noopener">אבטחה - מפתחות גישה</a> (הדף מעביר אוטומטית לדף אחר, זה תקין).</li>
+      <li>לוחצים "יצירת מפתח חדש", ואז "שמור".</li>
+      <li>לוחצים "העתק מפתח", ומדביקים אותו בהגדרות של האתר בתיבה "מפתח גישה מימות המשיח".</li>
+    </ol>
+    <div class="btnrow">
+      <button class="primary" id="apiNoticeOk">הבנתי</button>
+    </div>
+  </div>
+</div>
 
 <!-- חלון הודעה/אישור כללי, במקום alert/confirm של הדפדפן -->
 <div id="dialogOverlay" class="ov dialog-ov">

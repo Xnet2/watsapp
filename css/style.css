@@ -818,3 +818,10 @@ body:has(.ov.open) .xnet-badge{display:none !important;}
   }
   #adRail .ec-ad img{border-radius:12px;}
 }
+
+/* ===== הודעת "מתחברים עם מפתח גישה" וקישור העזרה מתחת לתיבת המפתח ===== */
+.ov-box .field-help{display:inline-block;margin-top:6px;padding:2px 0;font-size:.78rem;}
+.api-notice{max-width:420px;}
+.api-steps{margin:10px 0 0;padding-inline-start:22px;font-size:.88rem;color:var(--text-dim);line-height:1.75;}
+.api-steps li{margin-bottom:4px;}
+.api-steps a{color:var(--link);font-weight:600;}

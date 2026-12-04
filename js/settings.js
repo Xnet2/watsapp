@@ -240,7 +240,7 @@ saveSettingsBtn.onclick = async () => {
   const t = tokenInput.value.trim();
   const e = extInput.value.trim() || '1';
   if(!t){
-    setConnStatus('error', 'נא להזין מספר מערכת וסיסמה.');
+    setConnStatus('error', 'נא להדביק את מפתח הגישה מימות המשיח.');
     tokenInput.focus();
     return;
   }
@@ -255,7 +255,7 @@ saveSettingsBtn.onclick = async () => {
       setConnStatus('ok', 'מחובר ✓ ' + (files.length ? ('נמצאו ' + files.length + ' הודעות בשלוחה ' + e) : ('השלוחה ' + e + ' ריקה כרגע')));
     }catch(err){
       const fe = friendlyError(err);
-      const msg = (err instanceof TypeError) ? fe.msg : ('ימות המשיח החזירו שגיאה: ' + (err.message || 'לא ידועה') + '. בדקו את מספר המערכת, הסיסמה והשלוחה.');
+      const msg = (err instanceof TypeError) ? fe.msg : ('ימות המשיח החזירו שגיאה: ' + (err.message || 'לא ידועה') + '. בדקו את מפתח הגישה ואת מספר השלוחה.');
       setConnStatus('error', msg);
       saveSettingsBtn.disabled = false;
       saveSettingsBtn.textContent = 'לשמור בכל זאת';

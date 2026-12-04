@@ -1,5 +1,20 @@
+// ===== הודעה בכניסה ראשונה: ההתחברות היא רק עם מפתח גישה (לא מספר מערכת וסיסמה) =====
+const LS_API_NOTICE_SEEN = 'yemot_api_notice_seen';
+const apiNoticeOverlay = document.getElementById('apiNoticeOverlay');
+function openApiNotice(){
+  apiNoticeOverlay.classList.add('open');
+  document.getElementById('apiNoticeOk').focus();
+}
+function closeApiNotice(){
+  apiNoticeOverlay.classList.remove('open');
+  try{ localStorage.setItem(LS_API_NOTICE_SEEN, '1'); }catch(err){}
+}
+document.getElementById('apiNoticeOk').onclick = closeApiNotice;
+document.getElementById('showApiHelpBtn').onclick = openApiNotice;
+
 // ===== סגירת חלונות: מקש Esc או לחיצה על הרקע הכהה =====
 const overlayClosers = {
+  apiNoticeOverlay: closeApiNotice,
   dialogOverlay: () => closeDialog(false),
   cropOverlay: () => { closeCropper(); contactPhotoInput.value = ''; },
   contactEditOverlay: closeContactEdit,
@@ -37,7 +52,9 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
 }
 
 // ===== עלייה =====
-if(!applyInviteLinkIfPresent()){
+// מי שנכנס בקישור הזמנה לא צריך מפתח משלו, ולכן לא מקבל את הודעת מפתח הגישה
+const joinedByInvite = applyInviteLinkIfPresent();
+if(!joinedByInvite){
   migrateLegacySystemIfNeeded();
   const bootSystems = getSystems();
   const active = getActiveSystem();
@@ -52,4 +69,7 @@ if(!applyInviteLinkIfPresent()){
   } else {
     showHome();
   }
+  let noticeSeen = false;
+  try{ noticeSeen = localStorage.getItem(LS_API_NOTICE_SEEN) === '1'; }catch(err){}
+  if(!noticeSeen) openApiNotice();
 }
